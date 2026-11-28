@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"><title>Redeem your Pro key · {name}</title></head><body><header><b data-name></b><nav><a href="./">Home</a><a href="redeem.html">Redeem a key</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms &amp; refunds</a></nav></header><main>
+<h1>Redeem your Pro key</h1><p class="lead">Enter the order ID from your receipt and the email you bought with.</p>
+<div class="card"><label for="o">Order ID</label><input id="o" autocomplete="off"><label for="e">Email</label><input id="e" type="email" autocomplete="email">
+<button class="btn" id="go">Get my key</button><p id="out" role="status"></p></div>
+<p>Then in Geode: mod settings → <b>Pro license key</b> → paste.</p></main><footer>© <span data-owner></span> · <span data-name></span> is a fan-made Geometry Dash mod and is not affiliated with RobTop Games. · <a data-contact></a></footer><script src="config.js"></script><script src="site.js"></script>
+<script>
+const out = document.getElementById("out"), go = document.getElementById("go");
+go.onclick = async () => {
+  out.className = ""; out.textContent = "Checking…"; go.disabled = true;
+  try {
+    const r = await fetch(window.TVP.workerUrl + "/redeem", { method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ order: document.getElementById("o").value, email: document.getElementById("e").value }) });
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.error || "Something went wrong.");
+    out.innerHTML = 'Your key:<code class="key"></code><button class="btn" id="cp">Copy</button>';
+    out.querySelector(".key").textContent = d.key;
+    document.getElementById("cp").onclick = () => navigator.clipboard.writeText(d.key).then(() => cp.textContent = "Copied");
+  } catch (err) { out.className = "err"; out.textContent = err.message; }
+  go.disabled = false;
+};
+</script></body></html>
