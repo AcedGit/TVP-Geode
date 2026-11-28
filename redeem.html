@@ -1,9 +1,11 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"><title>Redeem your Pro key · {name}</title></head><body><header><b data-name></b><nav><a href="./">Home</a><a href="redeem.html">Redeem a key</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms &amp; refunds</a></nav></header><main>
-<h1>Redeem your Pro key</h1><p class="lead">Enter the order ID from your receipt and the email you bought with.</p>
-<div class="card"><label for="o">Order ID</label><input id="o" autocomplete="off"><label for="e">Email</label><input id="e" type="email" autocomplete="email">
+<h1>Redeem your Pro key</h1><p class="lead">After paying, Stripe sends you back here. Enter the email you bought with to get your key.</p>
+<div class="card"><div id="ow"><label for="o">Checkout ID (starts with cs_)</label><input id="o" autocomplete="off"></div><label for="e">Email</label><input id="e" type="email" autocomplete="email">
 <button class="btn" id="go">Get my key</button><p id="out" role="status"></p></div>
 <p>Then in Geode: mod settings → <b>Pro license key</b> → paste.</p></main><footer>© <span data-owner></span> · <span data-name></span> is a fan-made Geometry Dash mod and is not affiliated with RobTop Games. · <a data-contact></a></footer><script src="config.js"></script><script src="site.js"></script>
 <script>
+const sid = new URLSearchParams(location.search).get("session_id");
+if (sid) { document.getElementById("o").value = sid; document.getElementById("ow").hidden = true; }
 const out = document.getElementById("out"), go = document.getElementById("go");
 go.onclick = async () => {
   out.className = ""; out.textContent = "Checking…"; go.disabled = true;
